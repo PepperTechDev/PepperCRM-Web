@@ -48,7 +48,6 @@
     gap: 12px;
 }
 
-
 /* Mensaje informativo */
 .infoText {
     font-size: 12px;
@@ -94,7 +93,6 @@
     color: var(--accent-color);
     font-size: 14px;
 }
-
 
 /* 🌐 Diseño responsive */
 @media (max-width: 768px) {

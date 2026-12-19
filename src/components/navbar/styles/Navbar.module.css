@@ -87,7 +87,6 @@
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s;
-
 }
 
 .menuItem:hover {
@@ -103,7 +102,11 @@
     width: 100vw;
     height: 100vh;
     z-index: 99;
-    background: linear-gradient(135deg, rgba(0, 123, 255, 0.15), rgba(0, 0, 0, 0.15));
+    background: linear-gradient(
+        135deg,
+        rgba(0, 123, 255, 0.15),
+        rgba(0, 0, 0, 0.15)
+    );
     backdrop-filter: blur(2px);
     pointer-events: auto;
 }
