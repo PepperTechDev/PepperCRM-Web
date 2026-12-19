@@ -6,10 +6,10 @@ import Profile from "./Profile";
 function User() {
     return (
         <section className={styles.containerUser}>
-            <Sidebar/>
+            <Sidebar />
             <div className={styles.flexUser}>
-                <Navbar/>
-                <Profile/>
+                <Navbar />
+                <Profile />
             </div>
         </section>
     );

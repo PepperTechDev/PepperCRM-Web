@@ -1,18 +1,18 @@
-import {useEffect, useState} from "react";
-import {DndContext} from "@dnd-kit/core";
+import { useEffect, useState } from "react";
+import { DndContext } from "@dnd-kit/core";
 import Board from "../board/board";
-import {fetchKanbanData} from "../../task/services/ApiKanban";
+import { fetchKanbanData } from "../../task/services/ApiKanban";
 import Navbar from "../../navbar/pages/Navbar";
 import Sidebar from "../../sidebar/pages/Sidebar";
 import styles from "../styles/Kanban.module.css";
 import Swal from "sweetalert2";
-import {initialData} from "../../placeholderdata";
+import { initialData } from "../../placeholderdata";
 import "react-datepicker/dist/react-datepicker.css";
 import withReactContent from "sweetalert2-react-content";
-import {v4 as uuidv4} from "uuid";
-import {getBoartAll, sendEmail} from "../service/kanbanService";
-import {loadKanbanData, saveKanbanData} from "../../../utils/localCache";
-import {getUser} from "../../../features/user/services/UserService";
+import { v4 as uuidv4 } from "uuid";
+import { getBoartAll, sendEmail } from "../service/kanbanService";
+import { loadKanbanData, saveKanbanData } from "../../../utils/localCache";
+import { getUser } from "../../../features/user/services/UserService";
 
 let USER_ID = null;
 
@@ -20,13 +20,13 @@ function Kanban() {
     const mySwalReact = withReactContent(Swal);
     const saved = loadKanbanData();
     const [columns, setColumns] = useState(() =>
-        saved?.columns?.length ? saved.columns : initialData.columns
+        saved?.columns?.length ? saved.columns : initialData.columns,
     );
     const [users, setUsers] = useState(() =>
-        saved?.users?.length ? saved.users : initialData.users
+        saved?.users?.length ? saved.users : initialData.users,
     );
     const [labels, setLabels] = useState(() =>
-        saved?.labels?.length ? saved.labels : initialData.labels || []
+        saved?.labels?.length ? saved.labels : initialData.labels || [],
     );
     const [profile, setProfile] = useState(null);
 
@@ -48,7 +48,7 @@ function Kanban() {
 
         // Ejemplo de otra fuente de tableros (opcional)
         getBoartAll()
-            .then(({columns: apiCols}) => {
+            .then(({ columns: apiCols }) => {
                 console.log("Tableros cargados:", apiCols);
                 // Si quisieras mezclar usuarios:
                 // setUsers(apiUsers);
@@ -58,12 +58,12 @@ function Kanban() {
 
     // Persist in cache on every change
     useEffect(() => {
-        saveKanbanData({columns, users, labels});
+        saveKanbanData({ columns, users, labels });
     }, [columns, users, labels]);
 
     // Create new label
     const handleAddLabel = async () => {
-        const {value: formValues} = await Swal.fire({
+        const { value: formValues } = await Swal.fire({
             title: "New Label",
             html: `
         <input id="labelName" class="swal2-input" placeholder="Label name">
@@ -73,44 +73,47 @@ function Kanban() {
             showCancelButton: true,
             confirmButtonText: "Add",
             preConfirm: () => {
-                const name = document.getElementById('labelName').value.trim();
-                const color = document.getElementById('labelColor').value;
+                const name = document.getElementById("labelName").value.trim();
+                const color = document.getElementById("labelColor").value;
                 if (!name) {
-                    Swal.showValidationMessage('Label name cannot be empty');
+                    Swal.showValidationMessage("Label name cannot be empty");
                     return null;
                 }
-                return {name, color};
-            }
+                return { name, color };
+            },
         });
 
         if (formValues) {
-            const newLabel = {id: `label-${uuidv4()}`, ...formValues};
-            setLabels(prev => [...prev, newLabel]);
-            Swal.fire('Added!', `Label "${formValues.name}" created.`, 'success');
+            const newLabel = { id: `label-${uuidv4()}`, ...formValues };
+            setLabels((prev) => [...prev, newLabel]);
+            Swal.fire(
+                "Added!",
+                `Label "${formValues.name}" created.`,
+                "success",
+            );
         }
     };
 
     // Assign labels to a task
     const handleAssignLabels = (columnId, taskId, selectedLabelIds) => {
-        setColumns(prevCols =>
-            prevCols.map(col =>
+        setColumns((prevCols) =>
+            prevCols.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: col.tasks.map(task =>
-                            task.id === taskId
-                                ? {...task, labels: selectedLabelIds}
-                                : task
-                        ),
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: col.tasks.map((task) =>
+                              task.id === taskId
+                                  ? { ...task, labels: selectedLabelIds }
+                                  : task,
+                          ),
+                      }
+                    : col,
+            ),
         );
     };
 
-
     const handleEditColumnTitle = async (columnId, currentTitle) => {
-        const {value: newTitle} = await Swal.fire({
+        const { value: newTitle } = await Swal.fire({
             title: "Edit Column Title",
             input: "text",
             inputValue: currentTitle,
@@ -128,7 +131,7 @@ function Kanban() {
         try {
             // await updateColumnTitle(columnId, newTitle);
             const updatedColumns = columns.map((col) =>
-                col.id === columnId ? {...col, title: newTitle} : col
+                col.id === columnId ? { ...col, title: newTitle } : col,
             );
 
             setColumns(updatedColumns);
@@ -136,12 +139,16 @@ function Kanban() {
             Swal.fire("Updated!", "The column title was changed.", "success");
         } catch (err) {
             console.error("Error updating column title:", err);
-            Swal.fire("Error", "There was a problem updating the column.", "error");
+            Swal.fire(
+                "Error",
+                "There was a problem updating the column.",
+                "error",
+            );
         }
     };
 
     const handleDeleteColumn = async (columnId) => {
-        const {isConfirmed} = await Swal.fire({
+        const { isConfirmed } = await Swal.fire({
             title: "Are you sure?",
 
             icon: "warning",
@@ -152,22 +159,34 @@ function Kanban() {
                 // Uncomment the following line to enable the API call for deleting the column
                 // await deleteColumnApi(columnId);
 
-                const updatedColumns = columns.filter((col) => col.id !== columnId);
+                const updatedColumns = columns.filter(
+                    (col) => col.id !== columnId,
+                );
                 setColumns(updatedColumns);
 
-                Swal.fire("Deleted!", "The column has been deleted.", "success");
+                Swal.fire(
+                    "Deleted!",
+                    "The column has been deleted.",
+                    "success",
+                );
             } catch (err) {
                 console.error("Error deleting column:", err);
-                Swal.fire("Error", "There was a problem deleting the column.", "error");
+                Swal.fire(
+                    "Error",
+                    "There was a problem deleting the column.",
+                    "error",
+                );
             }
         }
     };
 
     const handleDragEnd = (event) => {
-        const {active, over} = event;
+        const { active, over } = event;
         if (!over || active.id === over.id) return;
 
-        const activeColumnIndex = columns.findIndex((col) => col.id === active.id);
+        const activeColumnIndex = columns.findIndex(
+            (col) => col.id === active.id,
+        );
         const overColumnIndex = columns.findIndex((col) => col.id === over.id);
 
         if (activeColumnIndex !== -1 && overColumnIndex !== -1) {
@@ -181,11 +200,12 @@ function Kanban() {
         }
 
         const fromColumnIndex = columns.findIndex((col) =>
-            col.tasks.some((task) => task.id === active.id)
+            col.tasks.some((task) => task.id === active.id),
         );
         const toColumnIndex = columns.findIndex(
             (col) =>
-                col.id === over.id || col.tasks.some((task) => task.id === over.id)
+                col.id === over.id ||
+                col.tasks.some((task) => task.id === over.id),
         );
 
         //if didn't find the columns, return nothing
@@ -197,12 +217,17 @@ function Kanban() {
         const task = fromColumn.tasks.find((task) => task.id === active.id);
         if (!task || fromColumn.id === toColumn.id) return;
 
-        const updatedFromTasks = fromColumn.tasks.filter((t) => t.id !== active.id);
+        const updatedFromTasks = fromColumn.tasks.filter(
+            (t) => t.id !== active.id,
+        );
         const updatedToTasks = [...toColumn.tasks, task];
 
         const newColumns = [...columns];
-        newColumns[fromColumnIndex] = {...fromColumn, tasks: updatedFromTasks};
-        newColumns[toColumnIndex] = {...toColumn, tasks: updatedToTasks};
+        newColumns[fromColumnIndex] = {
+            ...fromColumn,
+            tasks: updatedFromTasks,
+        };
+        newColumns[toColumnIndex] = { ...toColumn, tasks: updatedToTasks };
 
         setColumns(newColumns);
     };
@@ -212,17 +237,17 @@ function Kanban() {
             cols.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: [
-                            ...col.tasks,
-                            {
-                                ...newTask,
-                                checklist: [], // Initialize checklist for new tasks
-                            },
-                        ],
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: [
+                              ...col.tasks,
+                              {
+                                  ...newTask,
+                                  checklist: [], // Initialize checklist for new tasks
+                              },
+                          ],
+                      }
+                    : col,
+            ),
         );
 
         // Actualiza también el initialData en memoria
@@ -233,7 +258,7 @@ function Kanban() {
     };
 
     const handleEditTask = async (columnId, task) => {
-        const {value: formValues} = await Swal.fire({
+        const { value: formValues } = await Swal.fire({
             title: "Edit Card",
             html: `
     <div class="${styles.formGroup}">
@@ -296,26 +321,26 @@ function Kanban() {
                 cols.map((col) =>
                     col.id === columnId
                         ? {
-                            ...col,
-                            tasks: col.tasks.map((t) =>
-                                t.id === task.id
-                                    ? {
-                                        ...t,
-                                        title: formValues.title,
-                                        content: formValues.description,
-                                        dueDate: formValues.dueDate,
-                                    }
-                                    : t
-                            ),
-                        }
-                        : col
-                )
+                              ...col,
+                              tasks: col.tasks.map((t) =>
+                                  t.id === task.id
+                                      ? {
+                                            ...t,
+                                            title: formValues.title,
+                                            content: formValues.description,
+                                            dueDate: formValues.dueDate,
+                                        }
+                                      : t,
+                              ),
+                          }
+                        : col,
+                ),
             );
         }
     };
 
     const handleDeleteTask = async (columnId, task) => {
-        const {isConfirmed} = await Swal.fire({
+        const { isConfirmed } = await Swal.fire({
             title: "Delete card?",
             text: "This action cannot be undone.",
             icon: "warning",
@@ -327,9 +352,12 @@ function Kanban() {
             setColumns((cols) =>
                 cols.map((col) =>
                     col.id === columnId
-                        ? {...col, tasks: col.tasks.filter((t) => t.id !== task.id)}
-                        : col
-                )
+                        ? {
+                              ...col,
+                              tasks: col.tasks.filter((t) => t.id !== task.id),
+                          }
+                        : col,
+                ),
             );
         }
     };
@@ -345,8 +373,10 @@ function Kanban() {
 
         setColumns((cols) =>
             cols.map((col) =>
-                col.id === columnId ? {...col, tasks: [...col.tasks, newTask]} : col
-            )
+                col.id === columnId
+                    ? { ...col, tasks: [...col.tasks, newTask] }
+                    : col,
+            ),
         );
     };
 
@@ -356,21 +386,25 @@ function Kanban() {
             prevColumns.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: col.tasks.map((task) =>
-                            task.id === taskId
-                                ? {
-                                    ...task,
-                                    checklist: [
-                                        ...(task.checklist || []), // Ensure checklist exists
-                                        {id: uuidv4(), text: itemText, completed: false},
-                                    ],
-                                }
-                                : task
-                        ),
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: col.tasks.map((task) =>
+                              task.id === taskId
+                                  ? {
+                                        ...task,
+                                        checklist: [
+                                            ...(task.checklist || []), // Ensure checklist exists
+                                            {
+                                                id: uuidv4(),
+                                                text: itemText,
+                                                completed: false,
+                                            },
+                                        ],
+                                    }
+                                  : task,
+                          ),
+                      }
+                    : col,
+            ),
         );
     };
 
@@ -379,22 +413,26 @@ function Kanban() {
             prevColumns.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: col.tasks.map((task) =>
-                            task.id === taskId
-                                ? {
-                                    ...task,
-                                    checklist: task.checklist.map((item) =>
-                                        item.id === checklistItemId
-                                            ? {...item, completed: !item.completed}
-                                            : item
-                                    ),
-                                }
-                                : task
-                        ),
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: col.tasks.map((task) =>
+                              task.id === taskId
+                                  ? {
+                                        ...task,
+                                        checklist: task.checklist.map((item) =>
+                                            item.id === checklistItemId
+                                                ? {
+                                                      ...item,
+                                                      completed:
+                                                          !item.completed,
+                                                  }
+                                                : item,
+                                        ),
+                                    }
+                                  : task,
+                          ),
+                      }
+                    : col,
+            ),
         );
     };
 
@@ -402,28 +440,28 @@ function Kanban() {
         columnId,
         taskId,
         checklistItemId,
-        newText
+        newText,
     ) => {
         setColumns((prevColumns) =>
             prevColumns.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: col.tasks.map((task) =>
-                            task.id === taskId
-                                ? {
-                                    ...task,
-                                    checklist: task.checklist.map((item) =>
-                                        item.id === checklistItemId
-                                            ? {...item, text: newText}
-                                            : item
-                                    ),
-                                }
-                                : task
-                        ),
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: col.tasks.map((task) =>
+                              task.id === taskId
+                                  ? {
+                                        ...task,
+                                        checklist: task.checklist.map((item) =>
+                                            item.id === checklistItemId
+                                                ? { ...item, text: newText }
+                                                : item,
+                                        ),
+                                    }
+                                  : task,
+                          ),
+                      }
+                    : col,
+            ),
         );
     };
 
@@ -432,20 +470,21 @@ function Kanban() {
             prevColumns.map((col) =>
                 col.id === columnId
                     ? {
-                        ...col,
-                        tasks: col.tasks.map((task) =>
-                            task.id === taskId
-                                ? {
-                                    ...task,
-                                    checklist: task.checklist.filter(
-                                        (item) => item.id !== checklistItemId
-                                    ),
-                                }
-                                : task
-                        ),
-                    }
-                    : col
-            )
+                          ...col,
+                          tasks: col.tasks.map((task) =>
+                              task.id === taskId
+                                  ? {
+                                        ...task,
+                                        checklist: task.checklist.filter(
+                                            (item) =>
+                                                item.id !== checklistItemId,
+                                        ),
+                                    }
+                                  : task,
+                          ),
+                      }
+                    : col,
+            ),
         );
     };
 
@@ -457,23 +496,17 @@ function Kanban() {
         const commentsHtml = comments.length
             ? `<ul style="text-align:left;padding-left:1em;">
         ${comments
-                .map(
-                    (c) =>
-                        `<li><b>${c.author}:</b> ${c.comment}</li>`
-                )
-                .join("")}
+            .map((c) => `<li><b>${c.author}:</b> ${c.comment}</li>`)
+            .join("")}
       </ul>`
             : `<div style="color:#888;">No comments yet.</div>`;
 
         // Renderiza el select de usuarios
         const userOptions = users
-            .map(
-                (u) =>
-                    `<option value="${u.id}">${u.name}</option>`
-            )
+            .map((u) => `<option value="${u.id}">${u.name}</option>`)
             .join("");
 
-        const {value: formValues} = await mySwalReact.fire({
+        const { value: formValues } = await mySwalReact.fire({
             title: `Comments for "${task.content}"`,
             html: `
       <div style="margin-bottom:12px;max-height:120px;overflow:auto">${commentsHtml}</div>
@@ -490,26 +523,28 @@ function Kanban() {
       </div>
     `,
             showCancelButton: true,
-            confirmButtonText: 'Add Comment',
-            cancelButtonText: 'Close',
+            confirmButtonText: "Add Comment",
+            cancelButtonText: "Close",
             preConfirm: () => {
-                const userId = document.getElementById('userSelect').value;
-                const comment = document.getElementById('commentInput').value.trim();
+                const userId = document.getElementById("userSelect").value;
+                const comment = document
+                    .getElementById("commentInput")
+                    .value.trim();
                 if (!userId && comment) {
-                    Swal.showValidationMessage('Please select a user.');
+                    Swal.showValidationMessage("Please select a user.");
                     return false;
                 }
                 if (userId && !comment) {
-                    Swal.showValidationMessage('Please write a comment.');
+                    Swal.showValidationMessage("Please write a comment.");
                     return false;
                 }
                 if (!userId && !comment) {
                     // No new comment to add, just close
                     return null;
                 }
-                const user = users.find(u => u.id === userId);
-                return {author: user.name, comment};
-            }
+                const user = users.find((u) => u.id === userId);
+                return { author: user.name, comment };
+            },
         });
 
         // Si se agregó un comentario nuevo
@@ -518,25 +553,28 @@ function Kanban() {
                 cols.map((col) =>
                     col.id === columnId
                         ? {
-                            ...col,
-                            tasks: col.tasks.map((t) =>
-                                t.id === task.id
-                                    ? {
-                                        ...t,
-                                        comments: [...(t.comments || []), formValues],
-                                    }
-                                    : t
-                            ),
-                        }
-                        : col
-                )
+                              ...col,
+                              tasks: col.tasks.map((t) =>
+                                  t.id === task.id
+                                      ? {
+                                            ...t,
+                                            comments: [
+                                                ...(t.comments || []),
+                                                formValues,
+                                            ],
+                                        }
+                                      : t,
+                              ),
+                          }
+                        : col,
+                ),
             );
-            Swal.fire('Saved!', 'Comment added.', 'success');
+            Swal.fire("Saved!", "Comment added.", "success");
         }
     };
 
     const handleAssignUser = async (task, columnId) => {
-        const {value: selectedUserId} = await mySwalReact.fire({
+        const { value: selectedUserId } = await mySwalReact.fire({
             title: `Assign user to ${task.content}`,
             input: "select",
             inputOptions: users.reduce((acc, user) => {
@@ -553,19 +591,21 @@ function Kanban() {
                 cols.map((col) =>
                     col.id === columnId
                         ? {
-                            ...col,
-                            tasks: col.tasks.map((t) =>
-                                t.id === task.id ? {...t, assignedTo: selectedUser} : t
-                            ),
-                        }
-                        : col
-                )
+                              ...col,
+                              tasks: col.tasks.map((t) =>
+                                  t.id === task.id
+                                      ? { ...t, assignedTo: selectedUser }
+                                      : t,
+                              ),
+                          }
+                        : col,
+                ),
             );
 
             Swal.fire(
                 "Assigned!",
                 `${selectedUser.name} was assigned to the task.`,
-                "success"
+                "success",
             );
         }
     };
@@ -596,7 +636,9 @@ function Kanban() {
                                 task.title || task.content
                             }"¡ está vencida!`;
                             if (Notification.permission === "granted") {
-                                new Notification("¡Tarjeta vencida!", {body: msg});
+                                new Notification("¡Tarjeta vencida!", {
+                                    body: msg,
+                                });
                             } else {
                                 alert(msg);
                             }
@@ -608,13 +650,14 @@ function Kanban() {
                                 await sendEmail({
                                     recipient: profile.email,
                                     msgBody: msg,
-                                    subject: "Notificación de vencimiento de tarjeta",
+                                    subject:
+                                        "Notificación de vencimiento de tarjeta",
                                 });
                             } catch (error) {
                                 Swal.fire(
                                     "Error",
                                     "No se pudo enviar el correo de notificación.",
-                                    "error" + error
+                                    "error" + error,
                                 );
                             }
                         }, due - now);
@@ -644,11 +687,11 @@ function Kanban() {
 
     return (
         <section className={styles.containerKanban}>
-            <Sidebar/>
+            <Sidebar />
             <div className={styles.flexKanban}>
-                <Navbar/>
+                <Navbar />
 
-                <div style={{margin: '16px 0', textAlign: 'right'}}>
+                <div style={{ margin: "16px 0", textAlign: "right" }}>
                     <button className="btn" onClick={handleAddLabel}>
                         + Add Label
                     </button>

@@ -1,5 +1,5 @@
 import DataListItem from "../../../components/dataListItem/pages/DataListItem";
-import {CircleX, Pen} from "lucide-react";
+import { CircleX, Pen } from "lucide-react";
 
 const userData = [
     {
@@ -20,7 +20,8 @@ const userData = [
         address: "45 Eco Park Street",
         country: "Canada",
         city: "Vancouver",
-        description: "Consultancy firm specializing in sustainability and green tech.",
+        description:
+            "Consultancy firm specializing in sustainability and green tech.",
     },
 ];
 
@@ -54,10 +55,10 @@ const renderRow = (item) => (
         <td>{item.city}</td>
         <td>{item.description}</td>
         <td>
-            <CircleX/>
+            <CircleX />
         </td>
         <td>
-            <Pen/>
+            <Pen />
         </td>
     </>
 );

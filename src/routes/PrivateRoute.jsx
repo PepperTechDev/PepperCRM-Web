@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from "react";
-import {Navigate, Outlet} from "react-router-dom";
-import {getToken, verifyToken} from "../features/auth/services/authService";
+import React, { useEffect, useState } from "react";
+import { Navigate, Outlet } from "react-router-dom";
+import { getToken, verifyToken } from "../features/auth/services/authService";
 
 const isAuthenticated = async () => {
     const token = getToken();
@@ -17,7 +17,7 @@ const isAuthenticated = async () => {
 };
 
 // Componente PrivateRoute
-const PrivateRoute = ({children}) => {
+const PrivateRoute = ({ children }) => {
     const [isAuth, setIsAuth] = useState(null);
     useEffect(() => {
         const checkAuth = async () => {
@@ -31,10 +31,10 @@ const PrivateRoute = ({children}) => {
     if (isAuth === null) return <div>Loading...</div>;
 
     // Si no está autenticado, redirige al login
-    if (!isAuth) return <Navigate to="/login" replace/>;
+    if (!isAuth) return <Navigate to="/login" replace />;
 
     // Si está autenticado, renderiza el contenido
-    return children ? children : <Outlet/>;
+    return children ? children : <Outlet />;
 };
 
 export default PrivateRoute;

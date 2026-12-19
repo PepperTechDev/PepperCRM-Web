@@ -1,6 +1,6 @@
-import React, {useState} from "react";
-import {Link, useNavigate} from "react-router-dom"; // Importa Link para la navegación
-import {login} from "../services/authService";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom"; // Importa Link para la navegación
+import { login } from "../services/authService";
 import logo from "../../../assets/images/PapperTech_logo_colored_text.png";
 import Input from "../../../components/forms/pages/Input";
 import styles from "../styles/Auth.module.css";
@@ -16,7 +16,7 @@ const Login = () => {
         setError("");
 
         try {
-            const data = await login({email, password});
+            const data = await login({ email, password });
             if (data.token) {
                 navigate("/leads"); // Redirige al módulo principal
             }
@@ -30,7 +30,7 @@ const Login = () => {
             {/* Sección de la imagen */}
             <div className={styles.imageSection}>
                 <div className={styles.imagePlaceholder}>
-                    <img src={logo} alt="Logo"/>
+                    <img src={logo} alt="Logo" />
                 </div>
             </div>
 
@@ -38,7 +38,7 @@ const Login = () => {
             <div className={styles.formSection}>
                 <h2>Log In</h2>
                 {error && (
-                    <p className={styles.error} style={{color: "red"}}>
+                    <p className={styles.error} style={{ color: "red" }}>
                         {error}
                     </p>
                 )}
@@ -60,8 +60,8 @@ const Login = () => {
                         required
                     />
                     <p className={styles.infoText}>
-                        It must be a combination of at least 8 letters, numbers, and
-                        symbols.
+                        It must be a combination of at least 8 letters, numbers,
+                        and symbols.
                     </p>
                     <div className={styles.links}>
                         <a href="#">Forgot Password?</a>
@@ -70,9 +70,12 @@ const Login = () => {
                         Log In
                     </button>
                 </form>
-                <p className={styles.infoText}>Don't have an account? <Link to="/register"
-                                                                            className={styles.registerLink}>Register
-                    here</Link></p>
+                <p className={styles.infoText}>
+                    Don't have an account?{" "}
+                    <Link to="/register" className={styles.registerLink}>
+                        Register here
+                    </Link>
+                </p>
             </div>
         </div>
     );

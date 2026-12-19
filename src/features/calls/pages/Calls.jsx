@@ -6,10 +6,10 @@ import CallsList from "./CallList";
 function Contacts() {
     return (
         <section className={styles.containerCalls}>
-            <Sidebar/>
+            <Sidebar />
             <div className={styles.flexCalls}>
-                <Navbar/>
-                <CallsList/>
+                <Navbar />
+                <CallsList />
             </div>
         </section>
     );

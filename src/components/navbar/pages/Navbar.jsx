@@ -1,8 +1,8 @@
-import {removeToken} from "../../../features/auth/services/authService";
-import {Link, NavLink, useLocation, useNavigate} from "react-router-dom";
+import { removeToken } from "../../../features/auth/services/authService";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import styles from "../styles/Navbar.module.css";
-import {CircleHelp, LogOut, Search, User} from "lucide-react";
-import {useEffect, useRef, useState} from "react";
+import { CircleHelp, LogOut, Search, User } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const Navbar = () => {
     const location = useLocation();
@@ -24,18 +24,22 @@ const Navbar = () => {
     // Cierra el menú si se hace clic fuera
     useEffect(() => {
         function handleClickOutside(event) {
-            if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
+            if (
+                userMenuRef.current &&
+                !userMenuRef.current.contains(event.target)
+            ) {
                 setMenuOpen(false);
             }
         }
 
         document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+        return () =>
+            document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
     return (
         <>
-            {menuOpen && <div className={styles.overlay}/>}
+            {menuOpen && <div className={styles.overlay} />}
             <nav className={styles.headerBar}>
                 <div className={styles.breadcrumb}>
                     {pathSegments.map((segment, index) => {
@@ -44,20 +48,26 @@ const Navbar = () => {
 
                         return (
                             <span key={path} className={styles.section}>
-                {!isLast ? (
-                    <Link to={path} className={styles.link}>
-                        {segment.charAt(0).toUpperCase() + segment.slice(1)}
-                    </Link>
-                ) : (
-                    segment.charAt(0).toUpperCase() + segment.slice(1)
-                )}
-                                {!isLast && <span className={styles.separator}>&gt;</span>}
-              </span>
+                                {!isLast ? (
+                                    <Link to={path} className={styles.link}>
+                                        {segment.charAt(0).toUpperCase() +
+                                            segment.slice(1)}
+                                    </Link>
+                                ) : (
+                                    segment.charAt(0).toUpperCase() +
+                                    segment.slice(1)
+                                )}
+                                {!isLast && (
+                                    <span className={styles.separator}>
+                                        &gt;
+                                    </span>
+                                )}
+                            </span>
                         );
                     })}
                 </div>
                 <div className={styles.searchWrapper}>
-                    <Search size={24} strokeWidth={1.5}/>
+                    <Search size={24} strokeWidth={1.5} />
                     <input
                         type="text"
                         className={styles.searchInput}
@@ -73,14 +83,17 @@ const Navbar = () => {
                     />
                     <div
                         ref={userMenuRef}
-                        style={{position: "relative", display: "inline-block"}}
+                        style={{
+                            position: "relative",
+                            display: "inline-block",
+                        }}
                     >
                         <User
                             className={styles.iconButton}
                             size={24}
                             strokeWidth={1.5}
                             onClick={() => setMenuOpen((open) => !open)}
-                            style={{cursor: "pointer"}}
+                            style={{ cursor: "pointer" }}
                         />
                         {menuOpen && (
                             <div className={styles.userMenu}>

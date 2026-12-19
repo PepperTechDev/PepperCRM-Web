@@ -1,35 +1,38 @@
 import Column from "../column/column";
 import styles from "./Board.module.css";
 import Swal from "sweetalert2";
-import {Plus} from "lucide-react";
-import {useDroppable} from "@dnd-kit/core";
-import {horizontalListSortingStrategy, SortableContext,} from "@dnd-kit/sortable";
+import { Plus } from "lucide-react";
+import { useDroppable } from "@dnd-kit/core";
+import {
+    horizontalListSortingStrategy,
+    SortableContext,
+} from "@dnd-kit/sortable";
 
 function Board({
-                   columns,
-                   users,
-                   labels,
-                   setColumns,
-                   onEditTitle,
-                   onDeleteColumn,
-                   onAddTask,
-                   onEditTask,
-                   onDeleteTask,
-                   onCopyTask,
-                   onChangeAssignedTo,
-                   onViewComments,
-                   onAddChecklistItem,
-                   onToggleChecklistItem,
-                   onEditChecklistItem,
-                   onDeleteChecklistItem,
-                   onAssignLabels,
-               }) {
-    const {setNodeRef} = useDroppable({
+    columns,
+    users,
+    labels,
+    setColumns,
+    onEditTitle,
+    onDeleteColumn,
+    onAddTask,
+    onEditTask,
+    onDeleteTask,
+    onCopyTask,
+    onChangeAssignedTo,
+    onViewComments,
+    onAddChecklistItem,
+    onToggleChecklistItem,
+    onEditChecklistItem,
+    onDeleteChecklistItem,
+    onAssignLabels,
+}) {
+    const { setNodeRef } = useDroppable({
         id: "board", // Necesario para que actúe como área de drop
     });
 
     const handleAddColumn = async () => {
-        const {value: title} = await Swal.fire({
+        const { value: title } = await Swal.fire({
             title: "Add New Column",
             input: "text",
             inputLabel: "Column name",
@@ -83,7 +86,7 @@ function Board({
                     ))}
                 </SortableContext>
                 <button className={styles.addButton} onClick={handleAddColumn}>
-                    <Plus size={16}/> Add Column
+                    <Plus size={16} /> Add Column
                 </button>
             </div>
         </div>

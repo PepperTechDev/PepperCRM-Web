@@ -1,5 +1,5 @@
-import {useEffect, useState} from "react";
-import {getUser, updateUser} from "../services/UserService";
+import { useEffect, useState } from "react";
+import { getUser, updateUser } from "../services/UserService";
 import styles from "../styles/User.module.css";
 
 let USER_ID = null;
@@ -7,7 +7,12 @@ let USER_ID = null;
 function Profile() {
     const [profile, setProfile] = useState(null);
     const [edit, setEdit] = useState(false);
-    const [form, setForm] = useState({name: "", email: "", password: "", role: "USER"});
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        password: "",
+        role: "USER",
+    });
     const [error, setError] = useState("");
 
     // Traer datos del perfil al montar
@@ -22,7 +27,7 @@ function Profile() {
                     name: user.name,
                     email: user.email,
                     // Si user.role existe, úsalo; si no, mantén "USER"
-                    role: user.role || prev.role
+                    role: user.role || prev.role,
                 }));
             } catch (err) {
                 setError("Could not fetch the profile: ");
@@ -34,7 +39,7 @@ function Profile() {
 
     // Manejar cambios en el formulario
     const handleChange = (e) => {
-        setForm({...form, [e.target.name]: e.target.value});
+        setForm({ ...form, [e.target.name]: e.target.value });
     };
 
     // Guardar cambios
@@ -99,7 +104,7 @@ function Profile() {
                             />
                         </label>
                     </label>
-                    <br/>
+                    <br />
                     <button type="submit">Save</button>
                     <button type="button" onClick={() => setEdit(false)}>
                         Cancel

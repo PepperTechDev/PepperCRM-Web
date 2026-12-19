@@ -8,18 +8,18 @@ function LeadsTable() {
             <section className={styles.appointments_content__container}>
                 <table className={styles.appointments__table}>
                     <thead>
-                    <tr>
-                        <th>First Name</th>
-                        <th>Last Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Service</th>
-                        <th>Delete</th>
-                        <th>Edit</th>
-                    </tr>
+                        <tr>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Service</th>
+                            <th>Delete</th>
+                            <th>Edit</th>
+                        </tr>
                     </thead>
                     <tbody>
-                    <LeadsRows/>
+                        <LeadsRows />
                     </tbody>
                 </table>
             </section>

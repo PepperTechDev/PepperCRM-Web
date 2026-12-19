@@ -1,5 +1,5 @@
 // Task.jsx
-import {useDraggable} from "@dnd-kit/core";
+import { useDraggable } from "@dnd-kit/core";
 import {
     CheckSquare,
     CircleUserRound,
@@ -16,65 +16,77 @@ import styles from "./../styles/Task.module.css";
 import Swal from "sweetalert2"; // Import Swal for adding checklist items
 
 function Task({
-                  task,
-                  labels,
-                  onEditTask,
-                  onDeleteTask,
-                  onCopyTask,
-                  onAddChecklistItem,
-                  onToggleChecklistItem,
-                  onEditChecklistItem,
-                  onDeleteChecklistItem,
-                  onViewComments,
-                  onChangeAssignedTo,
-                  onAssignLabels,
-              }) {
-    const {attributes, listeners, setNodeRef, transform} = useDraggable({id: task.id});
-    const dragStyle = {transform: transform ? `translate(${transform.x}px, ${transform.y}px)` : ""};
-
+    task,
+    labels,
+    onEditTask,
+    onDeleteTask,
+    onCopyTask,
+    onAddChecklistItem,
+    onToggleChecklistItem,
+    onEditChecklistItem,
+    onDeleteChecklistItem,
+    onViewComments,
+    onChangeAssignedTo,
+    onAssignLabels,
+}) {
+    const { attributes, listeners, setNodeRef, transform } = useDraggable({
+        id: task.id,
+    });
+    const dragStyle = {
+        transform: transform
+            ? `translate(${transform.x}px, ${transform.y}px)`
+            : "",
+    };
 
     const fallbackLabels = [
-        {id: 'example-1', name: 'Urgente', color: '#ff0000'},
-        {id: 'example-2', name: 'Revisión', color: '#00ff00'},
-        {id: 'example-3', name: 'Opcional', color: '#0000ff'}
+        { id: "example-1", name: "Urgente", color: "#ff0000" },
+        { id: "example-2", name: "Revisión", color: "#00ff00" },
+        { id: "example-3", name: "Opcional", color: "#0000ff" },
     ];
-    const allLabels = (labels && labels.length > 0) ? labels : fallbackLabels;
-    const primaryLabelId = task.labels && task.labels.length > 0 ? task.labels[0] : null;
-    const primaryLabel = allLabels.find(l => l.id === primaryLabelId);
-    const cardBorder = primaryLabel ? `4px solid ${primaryLabel.color}` : 'none';
+    const allLabels = labels && labels.length > 0 ? labels : fallbackLabels;
+    const primaryLabelId =
+        task.labels && task.labels.length > 0 ? task.labels[0] : null;
+    const primaryLabel = allLabels.find((l) => l.id === primaryLabelId);
+    const cardBorder = primaryLabel
+        ? `4px solid ${primaryLabel.color}`
+        : "none";
 
     // Handle label assignment popup with checkboxes
     const handleLabelClick = async (e) => {
         e.stopPropagation();
 
-        const html = allLabels.map(lbl => (
-            `<div style="display:flex; align-items: center; margin-bottom: 8px;">
+        const html = allLabels
+            .map(
+                (
+                    lbl,
+                ) => `<div style="display:flex; align-items: center; margin-bottom: 8px;">
          <input type='checkbox' id='${lbl.id}' name='labels' value='${lbl.id}'
-           ${task.labels?.includes(lbl.id) ? 'checked' : ''} />
+           ${task.labels?.includes(lbl.id) ? "checked" : ""} />
          <label for='${lbl.id}' style='margin-left: 8px;'>
            <span style='display:inline-block;width:12px;height:12px;background-color:${lbl.color};margin-right:4px;border-radius:2px;'></span>
            ${lbl.name}
          </label>
-       </div>`
-        )).join('');
+       </div>`,
+            )
+            .join("");
 
-        const {value: selected} = await Swal.fire({
-            title: 'Assign Labels',
+        const { value: selected } = await Swal.fire({
+            title: "Assign Labels",
             html,
             showCancelButton: true,
-            confirmButtonText: 'OK',
+            confirmButtonText: "OK",
             focusConfirm: false,
-            preConfirm: () => Array.from(
-                document.querySelectorAll('input[name="labels"]:checked')
-            ).map(input => input.value)
+            preConfirm: () =>
+                Array.from(
+                    document.querySelectorAll('input[name="labels"]:checked'),
+                ).map((input) => input.value),
         });
 
         if (selected) onAssignLabels(selected);
     };
 
-
     const handleAddChecklistClick = async () => {
-        const {value: itemText} = await Swal.fire({
+        const { value: itemText } = await Swal.fire({
             title: "Add Checklist Item",
             input: "text",
             inputPlaceholder: "Enter item description",
@@ -92,7 +104,7 @@ function Task({
     };
 
     const handleEditChecklistItemClick = async (item) => {
-        const {value: newText} = await Swal.fire({
+        const { value: newText } = await Swal.fire({
             title: "Edit Checklist Item",
             input: "text",
             inputValue: item.text,
@@ -113,9 +125,13 @@ function Task({
         <div
             ref={setNodeRef}
             className={styles.task}
-            style={{cursor: "grab", borderLeft: cardBorder, ...dragStyle}}
+            style={{ cursor: "grab", borderLeft: cardBorder, ...dragStyle }}
         >
-            <div {...listeners} {...attributes} style={{flex: 1, cursor: "grab"}}>
+            <div
+                {...listeners}
+                {...attributes}
+                style={{ flex: 1, cursor: "grab" }}
+            >
                 {task.labels && task.labels.length > 0 && (
                     <div className={styles.labelsContainer}>
                         {task.labels.map((lid) => {
@@ -124,15 +140,17 @@ function Task({
                                 <span
                                     key={lid}
                                     className={styles.label}
-                                    style={{backgroundColor: lbl?.color}}
+                                    style={{ backgroundColor: lbl?.color }}
                                 >
-                  {lbl?.name}
-                </span>
+                                    {lbl?.name}
+                                </span>
                             );
                         })}
                     </div>
                 )}
-                {task.title && <div className={styles.taskTitle}>{task.title}</div>}
+                {task.title && (
+                    <div className={styles.taskTitle}>{task.title}</div>
+                )}
 
                 {task.content && (
                     <div className={styles.taskDescription}>{task.content}</div>
@@ -156,24 +174,26 @@ function Task({
                                 onClick={() => onToggleChecklistItem(item.id)}
                             >
                                 {item.completed ? (
-                                    <CheckSquare size={18}/>
+                                    <CheckSquare size={18} />
                                 ) : (
-                                    <Square size={18}/>
+                                    <Square size={18} />
                                 )}
                             </button>
                             <span
                                 className={`${styles.checklistItemText} ${
                                     item.completed ? styles.completed : ""
                                 }`}
-                                onClick={() => handleEditChecklistItemClick(item)} // Allow editing by clicking text
+                                onClick={() =>
+                                    handleEditChecklistItemClick(item)
+                                } // Allow editing by clicking text
                             >
-                {item.text}
-              </span>
+                                {item.text}
+                            </span>
                             <button
                                 className={styles.checklistDeleteBtn}
                                 onClick={() => onDeleteChecklistItem(item.id)}
                             >
-                                <XCircle size={16}/>
+                                <XCircle size={16} />
                             </button>
                         </div>
                     ))}
@@ -187,7 +207,7 @@ function Task({
                     type="button"
                     onClick={handleLabelClick}
                 >
-                    <Tag size={16}/>
+                    <Tag size={16} />
                 </button>
                 {/* Other action icons... */}
             </div>
@@ -196,7 +216,7 @@ function Task({
                 className={styles.addChecklistBtn}
                 onClick={handleAddChecklistClick}
             >
-                <PlusCircle size={16}/> Add Checklist Item
+                <PlusCircle size={16} /> Add Checklist Item
             </button>
             <div className={styles.taskEnd}>
                 <div className={styles.taskActions}>
@@ -208,7 +228,7 @@ function Task({
                             onEditTask(task);
                         }}
                     >
-                        <Pencil size={16}/>
+                        <Pencil size={16} />
                     </button>
                     <button
                         className={styles.iconBtn}
@@ -218,7 +238,7 @@ function Task({
                             onDeleteTask(task);
                         }}
                     >
-                        <Trash2 size={16}/>
+                        <Trash2 size={16} />
                     </button>
                     <button
                         className={styles.iconBtn}
@@ -228,7 +248,7 @@ function Task({
                             onCopyTask(task);
                         }}
                     >
-                        <Copy size={16}/>
+                        <Copy size={16} />
                     </button>
 
                     <button
@@ -239,11 +259,11 @@ function Task({
                             onViewComments(task);
                         }}
                     >
-                        <MessageCircle size={16}/>
+                        <MessageCircle size={16} />
                         {task.comments && task.comments.length > 0 && (
                             <span className={styles.commentCount}>
-                {task.comments.length}
-              </span>
+                                {task.comments.length}
+                            </span>
                         )}
                     </button>
 
@@ -255,13 +275,15 @@ function Task({
                             }}
                             className={styles.iconBtn}
                         >
-                            <CircleUserRound size={20}/>
+                            <CircleUserRound size={20} />
                         </button>
 
                         {task.assignedTo ? (
                             <span>{task.assignedTo.name}</span>
                         ) : (
-                            <span className={styles.unassigned}>Unassigned</span>
+                            <span className={styles.unassigned}>
+                                Unassigned
+                            </span>
                         )}
                     </div>
                 </div>

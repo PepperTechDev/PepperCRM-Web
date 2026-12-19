@@ -1,38 +1,42 @@
-import {useDraggable, useDroppable} from "@dnd-kit/core";
+import { useDraggable, useDroppable } from "@dnd-kit/core";
 import Task from "../../task/pages/Task";
 import styles from "./Column.module.css";
-import {CircleX, Pencil, Plus} from "lucide-react";
+import { CircleX, Pencil, Plus } from "lucide-react";
 import Swal from "sweetalert2";
 
 function Column({
-                    column,
-                    users,
-                    labels,
-                    onEditTitle,
-                    onDeleteColumn,
-                    onAddTask,
-                    onEditTask,
-                    onDeleteTask,
-                    onCopyTask,
-                    onChangeAssignedTo,
-                    onViewComments,
-                    onAddChecklistItem,
-                    onToggleChecklistItem,
-                    onEditChecklistItem,
-                    onDeleteChecklistItem,
-                    onAssignLabels,
-                }) {
-
-    const {setNodeRef: setDraggableRef, attributes, listeners} = useDraggable({id: column.id});
-    const {setNodeRef: setDroppableRef, isOver} = useDroppable({id: column.id});
+    column,
+    users,
+    labels,
+    onEditTitle,
+    onDeleteColumn,
+    onAddTask,
+    onEditTask,
+    onDeleteTask,
+    onCopyTask,
+    onChangeAssignedTo,
+    onViewComments,
+    onAddChecklistItem,
+    onToggleChecklistItem,
+    onEditChecklistItem,
+    onDeleteChecklistItem,
+    onAssignLabels,
+}) {
+    const {
+        setNodeRef: setDraggableRef,
+        attributes,
+        listeners,
+    } = useDraggable({ id: column.id });
+    const { setNodeRef: setDroppableRef, isOver } = useDroppable({
+        id: column.id,
+    });
     const setNodeRef = (node) => {
         setDraggableRef(node);
         setDroppableRef(node);
     };
 
-
     const handleAddTask = async () => {
-        const {value: formValues} = await Swal.fire({
+        const { value: formValues } = await Swal.fire({
             title: "New Card",
             html: `
       <div class="${styles.formGroup}">
@@ -129,7 +133,7 @@ function Column({
                     className={styles.title}
                     {...attributes}
                     {...listeners}
-                    style={{cursor: "grab"}}
+                    style={{ cursor: "grab" }}
                 >
                     {column.title}
                 </h3>
@@ -138,13 +142,13 @@ function Column({
                         className={styles.updateBtn}
                         onClick={() => onEditTitle(column.id, column.title)}
                     >
-                        <Pencil/>{" "}
+                        <Pencil />{" "}
                     </button>
                     <button
                         className={styles.deleteBtn}
                         onClick={() => onDeleteColumn(column.id)}
                     >
-                        <CircleX/>
+                        <CircleX />
                     </button>
                 </div>
             </div>
@@ -158,18 +162,30 @@ function Column({
                         onEditTask={(t) => onEditTask(column.id, t)}
                         onDeleteTask={(t) => onDeleteTask(column.id, t)}
                         onCopyTask={(t) => onCopyTask(column.id, t)}
-                        onChangeAssignedTo={(t) => onChangeAssignedTo(t, column.id)}
+                        onChangeAssignedTo={(t) =>
+                            onChangeAssignedTo(t, column.id)
+                        }
                         onViewComments={() => onViewComments(task, column.id)}
-                        onAddChecklistItem={(text) => onAddChecklistItem(column.id, task.id, text)}
-                        onToggleChecklistItem={(id) => onToggleChecklistItem(column.id, task.id, id)}
-                        onEditChecklistItem={(id, text) => onEditChecklistItem(column.id, task.id, id, text)}
-                        onDeleteChecklistItem={(id) => onDeleteChecklistItem(column.id, task.id, id)}
-                        onAssignLabels={(selectedIds) => onAssignLabels(column.id, task.id, selectedIds)}
+                        onAddChecklistItem={(text) =>
+                            onAddChecklistItem(column.id, task.id, text)
+                        }
+                        onToggleChecklistItem={(id) =>
+                            onToggleChecklistItem(column.id, task.id, id)
+                        }
+                        onEditChecklistItem={(id, text) =>
+                            onEditChecklistItem(column.id, task.id, id, text)
+                        }
+                        onDeleteChecklistItem={(id) =>
+                            onDeleteChecklistItem(column.id, task.id, id)
+                        }
+                        onAssignLabels={(selectedIds) =>
+                            onAssignLabels(column.id, task.id, selectedIds)
+                        }
                     />
                 ))}
             </div>
             <button className={styles.addTaskBtn} onClick={handleAddTask}>
-                <Plus size={16}/> Add card
+                <Plus size={16} /> Add card
             </button>
         </div>
     );

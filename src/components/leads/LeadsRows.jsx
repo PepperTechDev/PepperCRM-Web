@@ -1,6 +1,6 @@
-import {leads} from "./LeadsDataExample";
+import { leads } from "./LeadsDataExample";
 // import { getLead, updateLead } from "../../services/leadsApi";
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 function LeadsRows() {
     const [localLeads, setLocalLeads] = useState([]);
@@ -20,7 +20,7 @@ function LeadsRows() {
 
     const handleDelete = (id) => {
         const confirm = window.confirm(
-            "Are you sure you want to delete this lead?"
+            "Are you sure you want to delete this lead?",
         );
         if (confirm) {
             const leadIndex = localLeads.findIndex((lead) => lead.Id === id);
@@ -50,7 +50,7 @@ function LeadsRows() {
         };
 
         const updated = localLeads.map((lead) =>
-            lead.Id === id ? updatedLead : lead
+            lead.Id === id ? updatedLead : lead,
         );
         setLocalLeads(updated);
         console.log("Lead updated:", updatedLead);
@@ -65,7 +65,7 @@ function LeadsRows() {
     };
 
     const handleAddNewLead = () => {
-        const {Name, Lastname, Email, Phone, Service} = newLead;
+        const { Name, Lastname, Email, Phone, Service } = newLead;
 
         // Validar campos vacíos
         if (!Name || !Lastname || !Email || !Phone || !Service) {
@@ -117,16 +117,26 @@ function LeadsRows() {
                             type="text"
                             value={editValues[lead.Id]?.Name || lead.Name}
                             onChange={(e) =>
-                                handleEditChange(lead.Id, "Name", e.target.value)
+                                handleEditChange(
+                                    lead.Id,
+                                    "Name",
+                                    e.target.value,
+                                )
                             }
                         />
                     </td>
                     <td>
                         <input
                             type="text"
-                            value={editValues[lead.Id]?.Lastname || lead.Lastname}
+                            value={
+                                editValues[lead.Id]?.Lastname || lead.Lastname
+                            }
                             onChange={(e) =>
-                                handleEditChange(lead.Id, "Lastname", e.target.value)
+                                handleEditChange(
+                                    lead.Id,
+                                    "Lastname",
+                                    e.target.value,
+                                )
                             }
                         />
                     </td>
@@ -135,7 +145,11 @@ function LeadsRows() {
                             type="email"
                             value={editValues[lead.Id]?.Email || lead.Email}
                             onChange={(e) =>
-                                handleEditChange(lead.Id, "Email", e.target.value)
+                                handleEditChange(
+                                    lead.Id,
+                                    "Email",
+                                    e.target.value,
+                                )
                             }
                         />
                     </td>
@@ -144,7 +158,11 @@ function LeadsRows() {
                             type="text"
                             value={editValues[lead.Id]?.Phone || lead.Phone}
                             onChange={(e) =>
-                                handleEditChange(lead.Id, "Phone", e.target.value)
+                                handleEditChange(
+                                    lead.Id,
+                                    "Phone",
+                                    e.target.value,
+                                )
                             }
                         />
                     </td>
@@ -153,14 +171,18 @@ function LeadsRows() {
                             type="text"
                             value={editValues[lead.Id]?.Service || lead.Service}
                             onChange={(e) =>
-                                handleEditChange(lead.Id, "Service", e.target.value)
+                                handleEditChange(
+                                    lead.Id,
+                                    "Service",
+                                    e.target.value,
+                                )
                             }
                         />
                     </td>
                     <td>
                         <a
                             onClick={() => handleDelete(lead.Id)}
-                            style={{cursor: "pointer"}}
+                            style={{ cursor: "pointer" }}
                         >
                             ❌
                         </a>
@@ -168,7 +190,7 @@ function LeadsRows() {
                     <td>
                         <a
                             onClick={() => handleSave(lead.Id)}
-                            style={{cursor: "pointer"}}
+                            style={{ cursor: "pointer" }}
                         >
                             ✏️
                         </a>
@@ -182,7 +204,9 @@ function LeadsRows() {
                         type="text"
                         placeholder="Name"
                         value={newLead.Name}
-                        onChange={(e) => handleNewLeadChange("Name", e.target.value)}
+                        onChange={(e) =>
+                            handleNewLeadChange("Name", e.target.value)
+                        }
                     />
                 </td>
                 <td>
@@ -190,7 +214,9 @@ function LeadsRows() {
                         type="text"
                         placeholder="Lastname"
                         value={newLead.Lastname}
-                        onChange={(e) => handleNewLeadChange("Lastname", e.target.value)}
+                        onChange={(e) =>
+                            handleNewLeadChange("Lastname", e.target.value)
+                        }
                     />
                 </td>
                 <td>
@@ -198,7 +224,9 @@ function LeadsRows() {
                         type="email"
                         placeholder="Email"
                         value={newLead.Email}
-                        onChange={(e) => handleNewLeadChange("Email", e.target.value)}
+                        onChange={(e) =>
+                            handleNewLeadChange("Email", e.target.value)
+                        }
                     />
                 </td>
                 <td>
@@ -206,7 +234,9 @@ function LeadsRows() {
                         type="text"
                         placeholder="Phone"
                         value={newLead.Phone}
-                        onChange={(e) => handleNewLeadChange("Phone", e.target.value)}
+                        onChange={(e) =>
+                            handleNewLeadChange("Phone", e.target.value)
+                        }
                     />
                 </td>
                 <td>
@@ -214,13 +244,15 @@ function LeadsRows() {
                         type="text"
                         placeholder="Service"
                         value={newLead.Service}
-                        onChange={(e) => handleNewLeadChange("Service", e.target.value)}
+                        onChange={(e) =>
+                            handleNewLeadChange("Service", e.target.value)
+                        }
                     />
                 </td>
                 <td colSpan={2}>
                     <a
                         onClick={handleAddNewLead}
-                        style={{cursor: "pointer", fontSize: "1.5rem"}}
+                        style={{ cursor: "pointer", fontSize: "1.5rem" }}
                     >
                         Create 😈🙏🏻👅
                     </a>

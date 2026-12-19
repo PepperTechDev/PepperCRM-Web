@@ -4,15 +4,15 @@ import Navbar from "../../../components/navbar/pages/Navbar";
 import ContactList from "./ContactList";
 
 function Contacts() {
-  return (
-    <section className={styles.containerContacts}>
-      <Sidebar />
-      <div className={styles.flexContacts}>
-        <Navbar />
-        <ContactList />
-      </div>
-    </section>
-  );
+    return (
+        <section className={styles.containerContacts}>
+            <Sidebar />
+            <div className={styles.flexContacts}>
+                <Navbar />
+                <ContactList />
+            </div>
+        </section>
+    );
 }
 
 export default Contacts;

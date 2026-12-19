@@ -1,4 +1,4 @@
-import {jwtDecode} from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
 import api from "../../../services/ApiClient";
 
 // Permite recuperar el token de la API
@@ -17,10 +17,9 @@ export const login = async (credentials) => {
         setUserID(data.token);
         return data;
     } catch (error) {
-        throw error.response?.data || {error: "Error logging in."};
+        throw error.response?.data || { error: "Error logging in." };
     }
 };
-
 
 export const register = async (credentials) => {
     try {
@@ -28,10 +27,9 @@ export const register = async (credentials) => {
         const data = response.data;
         return data;
     } catch (error) {
-        throw error.response?.data || {error: "Error when registering."};
+        throw error.response?.data || { error: "Error when registering." };
     }
 };
-
 
 // Verifica si el token es válido
 export const verifyToken = async () => {
@@ -48,7 +46,7 @@ export const verifyToken = async () => {
         });
         return response.data;
     } catch (error) {
-        throw error.response?.data || {error: "Error verifying token."};
+        throw error.response?.data || { error: "Error verifying token." };
     }
 };
 

@@ -1,14 +1,14 @@
 import style from "../styles/Input.module.css";
 
 const Input = ({
-                   label,
-                   type = "text",
-                   name,
-                   value,
-                   onChange,
-                   placeholder,
-                   required = false,
-               }) => {
+    label,
+    type = "text",
+    name,
+    value,
+    onChange,
+    placeholder,
+    required = false,
+}) => {
     return (
         <div className={style.inputGroup}>
             {label && <label htmlFor={name}>{label}</label>}

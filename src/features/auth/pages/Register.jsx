@@ -1,6 +1,6 @@
-import React, {useState} from "react";
-import {useNavigate} from "react-router-dom";
-import {register} from "../services/authService";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { register } from "../services/authService";
 import logo from "../../../assets/images/PapperTech_logo_colored_text.png";
 import Input from "../../../components/forms/pages/Input";
 import styles from "../styles/Auth.module.css";
@@ -10,7 +10,7 @@ const Register = () => {
     const [lastname, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-    const [role,] = useState("USER"); // Valor por defecto
+    const [role] = useState("USER"); // Valor por defecto
 
     const [error, setError] = useState("");
     const navigate = useNavigate();
@@ -39,7 +39,7 @@ const Register = () => {
             {/* Sección de la imagen */}
             <div className={styles.imageSection}>
                 <div className={styles.imagePlaceholder}>
-                    <img src={logo} alt="Logo"/>
+                    <img src={logo} alt="Logo" />
                 </div>
             </div>
 
@@ -47,7 +47,7 @@ const Register = () => {
             <div className={styles.formSection}>
                 <h2>Register</h2>
                 {error && (
-                    <p className={styles.error} style={{color: "red"}}>
+                    <p className={styles.error} style={{ color: "red" }}>
                         {error}
                     </p>
                 )}
@@ -87,8 +87,8 @@ const Register = () => {
                         required
                     />
                     <p className={styles.infoText}>
-                        It must be a combination of at least 8 letters, numbers, and
-                        symbols.
+                        It must be a combination of at least 8 letters, numbers,
+                        and symbols.
                     </p>
 
                     <button className={styles.submit} type="submit">
